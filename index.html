@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualisasi Analisis Pengaruh KRP - RDTR WP Tabek Patah</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --bg-card-hover: #475569;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-green: #10b981;
+            --accent-blue: #3b82f6;
+            --accent-amber: #f59e0b;
+            --accent-rose: #f43f5e;
+            --accent-purple: #8b5cf6;
+            --accent-teal: #14b8a6;
+            --border-color: #475569;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .light-mode {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-card: #f1f5f9;
+            --bg-card-hover: #e2e8f0;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            padding: 24px;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid var(--border-color);
+            padding: 28px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .light-mode .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-blue), var(--accent-teal));
+        }
+
+        .header-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .title-badge {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent-blue);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            max-width: 850px;
+            line-height: 1.5;
+        }
+
+        .controls-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .stat-val {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .stat-lbl {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .filter-section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-shadow: var(--shadow);
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px 12px 42px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .issue-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .issue-btn {
+            padding: 8px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .issue-btn.active {
+            color: #ffffff;
+            border-color: transparent;
+        }
+
+        .issue-btn[data-issue="all"].active { background: var(--accent-blue); }
+        .issue-btn[data-issue="bencana"].active { background: var(--accent-rose); }
+        .issue-btn[data-issue="alih_fungsi"].active { background: var(--accent-amber); }
+        .issue-btn[data-issue="sampah"].active { background: var(--accent-teal); }
+        .issue-btn[data-issue="pencemaran"].active { background: var(--accent-purple); }
+
+        .zone-tabs-wrapper {
+            overflow-x: auto;
+            margin-bottom: 24px;
+            padding-bottom: 4px;
+        }
+
+        .zone-tabs {
+            display: flex;
+            gap: 8px;
+            min-width: max-content;
+        }
+
+        .tab-btn {
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn.active {
+            background: var(--accent-blue);
+            color: #ffffff;
+            border-color: var(--accent-blue);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .zone-view {
+            display: none;
+        }
+
+        .zone-view.active {
+            display: block;
+        }
+
+        .zone-summary-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--accent-blue);
+        }
+
+        .zone-summary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .zone-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .zone-meta {
+            display: flex;
+            gap: 12px;
+            font-size: 13px;
+        }
+
+        .meta-pill {
+            background: var(--bg-card);
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        .zone-arahan {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: var(--accent-green);
+            font-size: 13.5px;
+            font-weight: 500;
+            line-height: 1.5;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .issues-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .issue-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .issue-card-header {
+            padding: 14px 18px;
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-color);
+            color: #ffffff;
+        }
+
+        .issue-card-header.bencana { background: linear-gradient(135deg, #be123c, #f43f5e); }
+        .issue-card-header.alih_fungsi { background: linear-gradient(135deg, #b45309, #f59e0b); }
+        .issue-card-header.sampah { background: linear-gradient(135deg, #0f766e, #14b8a6); }
+        .issue-card-header.pencemaran { background: linear-gradient(135deg, #6d28d9, #8b5cf6); }
+
+        .issue-card-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            flex-grow: 1;
+        }
+
+        .detail-block {
+            background: var(--bg-primary);
+            border-radius: 8px;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .detail-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .detail-content {
+            font-size: 13px;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        .hotspot-tag {
+            display: inline-block;
+            background: rgba(244, 63, 94, 0.15);
+            color: var(--accent-rose);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-top: 6px;
+        }
+
+        .table-container {
+            display: none;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow-x: auto;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--bg-card);
+            color: var(--text-main);
+            padding: 14px 16px;
+            font-weight: 700;
+            border-bottom: 2px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+            line-height: 1.5;
+        }
+
+        tr:hover td {
+            background: var(--bg-card-hover);
+        }
+
+        .badge-zone {
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .footer {
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            h1 { font-size: 20px; }
+            .header { padding: 18px; }
+            .issues-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-title-row">
+            <div>
+                <span class="title-badge"><i class="fa-solid fa-scale-balanced"></i> KLHS RDTR WP Tabek Patah</span>
+                <h1>Analisis Pengaruh KRP Terhadap Isu PB Strategis</h1>
+                <p class="subtitle">Matriks Sintesis Evaluasi Pengaruh Kebijakan, Rencana, dan Program (KRP) Pola Ruang RDTR WP Tabek Patah terhadap 4 Isu Pembangunan Berkelanjutan Strategis.</p>
+            </div>
+            <div class="controls-row">
+                <button class="btn" id="viewToggleBtn" onclick="toggleViewMode()">
+                    <i class="fa-solid fa-table"></i> Mode Tabel Matriks
+                </button>
+                <button class="btn" onclick="toggleTheme()">
+                    <i class="fa-solid fa-moon"></i> Theme
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(59, 130, 246, 0.15); color: var(--accent-blue);">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <div>
+                <div class="stat-val">9 Zona</div>
+                <div class="stat-lbl">Pola Ruang Dievaluasi</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(16, 185, 129, 0.15); color: var(--accent-green);">
+                <i class="fa-solid fa-chart-area"></i>
+            </div>
+            <div>
+                <div class="stat-val">4.033,73 ha</div>
+                <div class="stat-lbl">Total Luas WP Tabek Patah</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(244, 63, 94, 0.15); color: var(--accent-rose);">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div>
+                <div class="stat-val">Blok A.2, B.3, C.1</div>
+                <div class="stat-lbl">Hotspot Kerentanan Utama</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(139, 92, 246, 0.15); color: var(--accent-purple);">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div>
+                <div class="stat-val">4 Isu PB</div>
+                <div class="stat-lbl">Fokus Penilaian Dampak</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-section">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Cari zona, blok (contoh: Blok A.2, Blok B.3), indikator bencana, atau kata kunci..." onkeyup="filterCards()">
+        </div>
+        <div class="issue-filters">
+            <button class="issue-btn active" data-issue="all" onclick="setIssueFilter('all')"><i class="fa-solid fa-globe"></i> Semua Isu PB</button>
+            <button class="issue-btn" data-issue="bencana" onclick="setIssueFilter('bencana')"><i class="fa-solid fa-house-tsunami"></i> 1. Multibencana & Kerentanan</button>
+            <button class="issue-btn" data-issue="alih_fungsi" onclick="setIssueFilter('alih_fungsi')"><i class="fa-solid fa-tree"></i> 2. Alih Fungsi Lahan</button>
+            <button class="issue-btn" data-issue="sampah" onclick="setIssueFilter('sampah')"><i class="fa-solid fa-trash-can"></i> 3. Pengelolaan Sampah</button>
+            <button class="issue-btn" data-issue="pencemaran" onclick="setIssueFilter('pencemaran')"><i class="fa-solid fa-faucet-drip"></i> 4. Pencemaran Air & Lahan</button>
+        </div>
+    </div>
+
+    <!-- Zone Tabs -->
+    <div class="zone-tabs-wrapper">
+        <div class="zone-tabs" id="zoneTabs"></div>
+    </div>
+
+    <!-- Card View Container -->
+    <div id="cardViewContainer"></div>
+
+    <!-- Table View Container -->
+    <div class="table-container" id="tableViewContainer">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 50px;">No</th>
+                    <th style="width: 180px;">KRP Berdampak & Lokasi</th>
+                    <th>1. Multibencana & Kerentanan Wilayah</th>
+                    <th>2. Alih Fungsi Lahan & Tekanan Ruang</th>
+                    <th>3. Belum Optimal Pengelolaan Sampah</th>
+                    <th>4. Pencemaran Sumber Air & Lahan</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+    </div>
+
+    <div class="footer">
+        Sumber Data: <strong>Rev 1 Analisis Pengaruh KRP Tabek Patah.docx</strong> | Penyusunan KLHS RDTR WP Tabek Patah (Acuan Format: KP2 KLHS RDTR)
+    </div>
+
+    <script>
+        const zoneData = [
+            {
+                id: "hortikultura",
+                no: 1,
+                name: "Zona Hortikultura",
+                luas: "110,25 ha",
+                blok: "A.1, A.2, A.5, C.5",
+                arahan: "Pertahankan vegetasi tepi kebun, kendalikan pemupukan, dan sediakan tempat pengumpulan plastik pertanian.",
+                bencana: {
+                    eksisting: "Banjir bandang kelas tinggi (6,52 ha); Banjir kelas sedang (1,05 ha); Cuaca ekstrem kelas tinggi (87,58 ha); Gempa bumi kelas tinggi (0,39 ha); Longsor kelas tinggi (5,23 ha); Kekeringan kelas sedang (98,01 ha); Letusan gunung api kelas rendah (0,16 ha).",
+                    dampak: "Pembukaan bedengan pada lereng dapat meningkatkan erosi saat hujan deras.",
+                    hotspot: "Di Blok A.2, 2,35 ha termasuk kelas tinggi untuk bahaya longsor."
+                },
+                alih_fungsi: {
+                    eksisting: "Jasa penyediaan pangan didominasi kelas tinggi (100,64 ha).",
+                    dampak: "Perluasan bedengan dapat mengurangi tutupan vegetasi di tepi kebun.",
+                    hotspot: "Di Blok A.2, 61,20 ha termasuk kelas tinggi untuk jasa penyediaan pangan."
+                },
+                sampah: {
+                    eksisting: "Aktivitas pertanian budidaya intensif.",
+                    dampak: "Mulsa bekas, tali tanaman, dan kemasan pupuk menambah sampah kebun. Kemasan pestisida perlu dikumpulkan terpisah.",
+                    hotspot: "Penyebaran limbah plastik mulsa di area budidaya."
+                },
+                pencemaran: {
+                    eksisting: "IKP air didominasi kelas rendah (100,88 ha). Jasa pengaturan air didominasi kelas sedang (110,25 ha).",
+                    dampak: "Limpasan dari bedengan dapat membawa tanah, unsur hara, dan residu pestisida ke saluran air.",
+                    hotspot: "Di Blok A.2, 57,16 ha termasuk kelas rendah untuk IKP air."
+                }
+            },
+            {
+                id: "pariwisata",
+                no: 2,
+                name: "Zona Pariwisata",
+                luas: "18,11 ha",
+                blok: "A.2, B.5, B.6",
+                arahan: "Sesuaikan lokasi fasilitas dengan peta bahaya. Atur kapasitas sanitasi dan pengangkutan sampah untuk periode kunjungan puncak.",
+                bencana: {
+                    eksisting: "Cuaca ekstrem kelas tinggi (3,41 ha); Gempa bumi kelas tinggi (4,89 ha); Longsor kelas tinggi (11,78 ha); Kekeringan kelas sedang (17,17 ha).",
+                    dampak: "Cuaca buruk dapat mengganggu akses keluar dan keselamatan pengunjung.",
+                    hotspot: "Di Blok A.2, 6,89 ha termasuk kelas tinggi untuk bahaya longsor."
+                },
+                alih_fungsi: {
+                    eksisting: "Jasa penyediaan pangan didominasi kelas sedang (14,56 ha).",
+                    dampak: "Pembangunan parkir dan fasilitas pengunjung dapat memperluas permukaan kedap air.",
+                    hotspot: "Di Blok A.2, 9,67 ha termasuk kelas sedang untuk jasa penyediaan pangan."
+                },
+                sampah: {
+                    eksisting: "Timbulan dan cakupan layanan sampah per zona belum terukur dalam sumber.",
+                    dampak: "Pada hari ramai, sisa makanan dan kemasan dari pengunjung serta pedagang dapat menumpuk jika pengangkutan mengikuti jadwal hari biasa.",
+                    hotspot: "Pusat kunjungan & sentra kuliner wisata."
+                },
+                pencemaran: {
+                    eksisting: "IKP air didominasi kelas rendah (9,82 ha). Jasa pengaturan air didominasi kelas sedang (18,11 ha).",
+                    dampak: "Air limbah toilet dan tempat makan dapat mencapai badan air apabila fasilitas pengolahan tidak memadai.",
+                    hotspot: "Di Blok A.2, 6,09 ha termasuk kelas rendah untuk IKP air."
+                }
+            },
+            {
+                id: "perdagangan",
+                no: 3,
+                name: "Zona Perdagangan dan Jasa Skala SWP",
+                luas: "90,17 ha",
+                blok: "A.1, A.2, A.3, A.4, A.5, A.6, B.1, C.1, C.3, C.4, C.5, C.6",
+                arahan: "Kendalikan perluasan parkir dan sediakan pengumpulan sampah usaha serta pengolahan air limbah sesuai jenis usaha.",
+                bencana: {
+                    eksisting: "Banjir bandang kelas tinggi (5,03 ha); Banjir kelas sedang (2,07 ha); Cuaca ekstrem kelas tinggi (78,91 ha); Gempa bumi kelas sedang (90,17 ha); Longsor kelas tinggi (0,19 ha); Kekeringan kelas sedang (36,16 ha); Letusan gunung api kelas rendah (1,63 ha).",
+                    dampak: "Gangguan akses saat bencana dapat memutus pasokan barang dan menyulitkan evakuasi pembeli.",
+                    hotspot: "Di Blok C.3, 0,19 ha termasuk kelas tinggi untuk bahaya longsor."
+                },
+                alih_fungsi: {
+                    eksisting: "Jasa penyediaan pangan didominasi kelas sedang (37,54 ha).",
+                    dampak: "Pertambahan pertokoan, gudang, dan parkir di sepanjang jalan dapat mendesak lahan terbuka.",
+                    hotspot: "Di Blok C.1, 6,31 ha termasuk kelas sedang untuk jasa penyediaan pangan."
+                },
+                sampah: {
+                    eksisting: "Timbulan dan cakupan layanan sampah per zona belum terukur dalam sumber.",
+                    dampak: "Pasokan barang menghasilkan kardus dan plastik pembungkus. Kios pangan juga menghasilkan sampah basah yang memerlukan pengangkutan rutin.",
+                    hotspot: "Koridor pertokoan dan pasar tradisional/kios."
+                },
+                pencemaran: {
+                    eksisting: "IKP air didominasi kelas sangat rendah (55,74 ha). Jasa pengaturan air didominasi kelas sedang (90,14 ha).",
+                    dampak: "Air cucian kios dan minyak dari usaha makanan dapat masuk ke drainase jika dibuang langsung.",
+                    hotspot: "Di Blok C.6, 11,02 ha termasuk kelas sangat rendah untuk IKP air."
+                }
+            },
+            {
+                id: "perkebunan",
+                no: 4,
+                name: "Zona Perkebunan Rakyat",
+                luas: "1.417,99 ha",
+                blok: "A.1 s/d A.6, B.1 s/d B.6, C.1 s/d C.6",
+                arahan: "Pertahankan tanaman penutup tanah dan vegetasi sempadan. Kelola residu panen serta kemasan bahan kimia di tingkat kebun.",
+                bencana: {
+                    eksisting: "Banjir bandang kelas tinggi (84,28 ha); Banjir kelas tinggi (0,11 ha); Cuaca ekstrem kelas tinggi (272,57 ha); Gempa bumi kelas tinggi (128,32 ha); Longsor kelas tinggi (687,61 ha); Kekeringan kelas sedang (1.333,52 ha); Letusan gunung api kelas rendah (41,70 ha).",
+                    dampak: "Pada kebun berlereng, pembukaan tutupan tanah dapat memperbesar erosi saat hujan.",
+                    hotspot: "Di Blok B.3, 152,26 ha termasuk kelas tinggi untuk bahaya longsor."
+                },
+                alih_fungsi: {
+                    eksisting: "Jasa penyediaan pangan didominasi kelas sedang (795,36 ha).",
+                    dampak: "Perluasan kebun atau peremajaan serentak dapat mengurangi tutupan pohon dan fungsi lahan di batas kebun.",
+                    hotspot: "Di Blok B.3, 203,20 ha termasuk kelas sedang untuk jasa penyediaan pangan."
+                },
+                sampah: {
+                    eksisting: "Timbulan dan cakupan layanan sampah per zona belum terukur dalam sumber.",
+                    dampak: "Pemangkasan menghasilkan sisa organik yang dapat dimanfaatkan di kebun. Karung dan wadah bahan kimia memerlukan pengumpulan terpisah.",
+                    hotspot: "Limbah wadah pestisida dan karung pupuk di kebun."
+                },
+                pencemaran: {
+                    eksisting: "IKP air didominasi kelas rendah (768,17 ha). Jasa pengaturan air didominasi kelas sedang (1.347,66 ha).",
+                    dampak: "Tanah tererosi dan pupuk dapat terbawa ke sungai melalui alur limpasan antarpohon.",
+                    hotspot: "Di Blok B.3, 163,98 ha termasuk kelas rendah untuk IKP air."
+                }
+            },
+            {
+                id: "perumahan_rendah",
+                no: 5,
+                name: "Zona Perumahan Kepadatan Rendah",
+                luas: "989,76 ha",
+                blok: "A.1 s/d A.6, B.1 s/d B.6, C.1 s/d C.6",
+                arahan: "Arahkan kavling ke lahan yang sesuai, pertahankan pekarangan resapan, dan hubungkan rumah dengan layanan sampah dan sanitasi.",
+                bencana: {
+                    eksisting: "Banjir bandang kelas tinggi (21,97 ha); Banjir kelas sedang (24,19 ha); Cuaca ekstrem kelas tinggi (409,38 ha); Gempa bumi kelas tinggi (67,06 ha); Longsor kelas tinggi (327,64 ha); Kekeringan kelas sedang (649,88 ha); Letusan gunung api kelas rendah (13,45 ha).",
+                    dampak: "Sebaran rumah dapat memperpanjang jalur pelayanan darurat bagi permukiman yang aksesnya terbatas.",
+                    hotspot: "Di Blok C.5, 55,81 ha termasuk kelas tinggi untuk bahaya longsor."
+                },
+                alih_fungsi: {
+                    eksisting: "Jasa penyediaan pangan didominasi kelas sedang (539,30 ha).",
+                    dampak: "Kavling yang luas dan jalan lingkungan dapat memecah hamparan lahan produktif.",
+                    hotspot: "Di Blok B.6, 78,21 ha termasuk kelas sedang untuk jasa penyediaan pangan."
+                },
+                sampah: {
+                    eksisting: "Timbulan dan cakupan layanan sampah per zona belum terukur dalam sumber.",
+                    dampak: "Jarak antarrumah dapat menyulitkan pengumpulan sampah. Titik kumpul bersama dapat memperpendek rute layanan nagari.",
+                    hotspot: "Permukiman pedalaman dengan rute angkut panjang."
+                },
+                pencemaran: {
+                    eksisting: "IKP air didominasi kelas rendah (433,48 ha). Jasa pengaturan air didominasi kelas sedang (938,31 ha).",
+                    dampak: "Sistem sanitasi individual yang bocor dapat memengaruhi sumur dangkal di sekitar rumah.",
+                    hotspot: "Di Blok B.6, 71,32 ha termasuk kelas rendah untuk IKP air."
+                }
+            },
+            {
+                id: "perumahan_sedang",
+                no: 6,
+                name: "Zona Perumahan Kepadatan Sedang",
+                luas: "190,87 ha",
+                blok: "A.3, A.5, A.6, B.2, B.3, B.4, C.1, C.3, C.4, C.5, C.6",
+                arahan: "Seimbangkan penambahan rumah dengan kapasitas drainase, layanan sanitasi, dan pengangkutan sampah.",
+                bencana: {
+                    eksisting: "Banjir bandang kelas tinggi (2,14 ha); Banjir kelas sedang (2,14 ha); Cuaca ekstrem kelas tinggi (110,41 ha); Gempa bumi kelas sedang (190,81 ha); Longsor kelas tinggi (19,65 ha); Kekeringan kelas sedang (67,70 ha); Letusan gunung api kelas rendah (0,41 ha).",
+                    dampak: "Penambahan rumah meningkatkan jumlah penghuni yang perlu dievakuasi saat terjadi bencana.",
+                    hotspot: "Di Blok B.3, 8,64 ha termasuk kelas tinggi untuk bahaya longsor."
+                },
+                alih_fungsi: {
+                    eksisting: "Jasa penyediaan pangan didominasi kelas sedang (151,57 ha).",
+                    dampak: "Pengisian lahan di antara rumah dapat mengurangi pekarangan dan ruang aliran air.",
+                    hotspot: "Di Blok A.3, 32,70 ha termasuk kelas sedang untuk jasa penyediaan pangan."
+                },
+                sampah: {
+                    eksisting: "Timbulan dan cakupan layanan sampah per zona belum terukur dalam sumber.",
+                    dampak: "Pertambahan rumah meningkatkan kebutuhan pengumpulan sampah harian. Penumpukan di tepi jalan dapat menyumbat saluran.",
+                    hotspot: "Kawasan infill perumahan."
+                },
+                pencemaran: {
+                    eksisting: "IKP air didominasi kelas rendah (80,83 ha). Jasa pengaturan air didominasi kelas sedang (189,85 ha).",
+                    dampak: "Air limbah cucian dan kakus dapat meningkatkan beban pencemar saluran permukiman ketika layanan sanitasi tertinggal.",
+                    hotspot: "Di Blok B.3, 26,70 ha termasuk kelas rendah untuk IKP air."
+                }
+            },
+            {
+                id: "perumahan_tinggi",
+                no: 7,
+                name: "Zona Perumahan Kepadatan Tinggi",
+                luas: "174,98 ha",
+                blok: "A.2, B.1, C.2, C.3, C.4, C.5",
+                arahan: "Lindungi jalur evakuasi dan ruang resapan serta sesuaikan kapasitas sanitasi dan frekuensi pengangkutan dengan kepadatan penghuni.",
+                bencana: {
+                    eksisting: "Banjir bandang kelas tinggi (0,42 ha); Banjir kelas sedang (1,37 ha); Cuaca ekstrem kelas tinggi (145,71 ha); Gempa bumi kelas sedang (174,98 ha); Longsor kelas tinggi (10,57 ha); Kekeringan kelas sedang (84,01 ha).",
+                    dampak: "Konsentrasi penghuni memperbesar kebutuhan ruang evakuasi dan akses kendaraan darurat.",
+                    hotspot: "Di Blok A.2, 9,68 ha termasuk kelas tinggi untuk bahaya longsor."
+                },
+                alih_fungsi: {
+                    eksisting: "Jasa penyediaan pangan didominasi kelas sedang (116,72 ha).",
+                    dampak: "Pemadatan bangunan dapat mengurangi ruang terbuka yang tersisa untuk resapan dan jalur evakuasi.",
+                    hotspot: "Di Blok B.1, 49,22 ha termasuk kelas sedang untuk jasa penyediaan pangan."
+                },
+                sampah: {
+                    eksisting: "Timbulan dan cakupan layanan sampah per zona belum terukur dalam sumber.",
+                    dampak: "Banyak rumah dalam area terbatas menghasilkan sampah yang terkonsentrasi. Keterbatasan ruang penampungan dapat memicu luapan sampah sebelum diangkut.",
+                    hotspot: "Pusat pemukiman padat nagari."
+                },
+                pencemaran: {
+                    eksisting: "IKP air didominasi kelas rendah (77,78 ha). Jasa pengaturan air didominasi kelas sedang (174,90 ha).",
+                    dampak: "Beban air limbah terkonsentrasi pada area kecil. Sanitasi yang tidak memadai dapat mencemari air tanah dan drainase.",
+                    hotspot: "Di Blok A.2, 48,75 ha termasuk kelas rendah untuk IKP air."
+                }
+            },
+            {
+                id: "sekolah_rakyat",
+                no: 8,
+                name: "Zona Sarana Prasarana (Sekolah Rakyat)",
+                luas: "20,91 ha",
+                blok: "C.1",
+                arahan: "Padukan penataan jalur evakuasi dengan ruang resapan, pengolahan air limbah, dan pengumpulan sampah kantin.",
+                bencana: {
+                    eksisting: "Cuaca ekstrem kelas sedang (<0,01 ha); Gempa bumi kelas sedang (20,82 ha); Longsor kelas tinggi (20,73 ha); Kekeringan kelas sedang (20,82 ha).",
+                    dampak: "Kegiatan belajar memusatkan siswa dan tenaga sekolah di satu tapak sehingga jalur keluar perlu tetap dapat digunakan saat bencana.",
+                    hotspot: "Di Blok C.1, 20,73 ha termasuk kelas tinggi untuk bahaya longsor."
+                },
+                alih_fungsi: {
+                    eksisting: "Jasa penyediaan pangan didominasi kelas sedang (18,97 ha).",
+                    dampak: "Gedung kelas, lapangan berlapis keras, dan akses sekolah dapat mengurangi luas resapan tapak.",
+                    hotspot: "Di Blok C.1, 18,97 ha termasuk kelas sedang untuk jasa penyediaan pangan."
+                },
+                sampah: {
+                    eksisting: "Timbulan dan cakupan layanan sampah per zona belum terukur dalam sumber.",
+                    dampak: "Kantin dan ruang kelas menghasilkan sisa makanan, kemasan, dan kertas pada hari sekolah. Pemilahan di kantin memudahkan pengumpulan.",
+                    hotspot: "Kantin dan area berkumpul siswa."
+                },
+                pencemaran: {
+                    eksisting: "IKP air didominasi kelas sangat tinggi (18,52 ha). Jasa pengaturan air didominasi kelas sedang (20,91 ha).",
+                    dampak: "Air buangan toilet dan dapur kantin dapat mencemari saluran sekitar apabila dibuang tanpa pengolahan.",
+                    hotspot: "Di Blok C.1, 18,52 ha termasuk kelas sangat tinggi untuk IKP air."
+                }
+            },
+            {
+                id: "tanaman_pangan",
+                no: 9,
+                name: "Zona Tanaman Pangan",
+                luas: "1.134,69 ha",
+                blok: "A.1 s/d A.6, B.1 s/d B.6, C.1 s/d C.6",
+                arahan: "Jaga kesinambungan hamparan dan saluran irigasi. Sesuaikan pemupukan dengan kebutuhan tanaman dan kumpulkan kemasan pertanian.",
+                bencana: {
+                    eksisting: "Banjir bandang kelas tinggi (120,51 ha); Banjir kelas tinggi (0,63 ha); Cuaca ekstrem kelas tinggi (757,56 ha); Gempa bumi kelas tinggi (3,77 ha); Longsor kelas tinggi (100,41 ha); Kekeringan kelas sedang (1.079,15 ha); Letusan gunung api kelas rendah (41,91 ha).",
+                    dampak: "Kekeringan dapat mengurangi pasokan air pada fase pertumbuhan tanaman. Banjir dapat mengganggu musim tanam pada petak yang terpapar.",
+                    hotspot: "Di Blok B.2, 15,16 ha termasuk kelas tinggi untuk bahaya longsor."
+                },
+                alih_fungsi: {
+                    eksisting: "Jasa penyediaan pangan didominasi kelas sangat tinggi (1.064,23 ha).",
+                    dampak: "Penetapan zona dapat menjaga hamparan produksi dari konversi. Pembangunan di sela petak dapat memutus akses dan jaringan irigasi.",
+                    hotspot: "Di Blok C.6, 214,80 ha termasuk kelas sangat tinggi untuk jasa penyediaan pangan."
+                },
+                sampah: {
+                    eksisting: "Timbulan dan cakupan layanan sampah per zona belum terukur dalam sumber.",
+                    dampak: "Jerami dan sisa panen dapat dimanfaatkan kembali. Karung pupuk dan wadah pestisida yang tertinggal dapat masuk ke saluran irigasi.",
+                    hotspot: "Saluran irigasi sawah."
+                },
+                pencemaran: {
+                    eksisting: "IKP air didominasi kelas sangat rendah (964,16 ha). Jasa pengaturan air didominasi kelas sedang (1.131,49 ha).",
+                    dampak: "Air buangan petak dapat membawa pupuk dan residu pestisida ke saluran penerima, terutama setelah pemupukan dan hujan.",
+                    hotspot: "Di Blok C.6, 210,49 ha termasuk kelas sangat rendah untuk IKP air."
+                }
+            }
+        ];
+
+        let activeIssue = 'all';
+        let isTableView = false;
+
+        function initDashboard() {
+            renderZoneTabs();
+            renderCardViews();
+            renderTableRows();
+        }
+
+        function renderZoneTabs() {
+            const tabsContainer = document.getElementById('zoneTabs');
+            tabsContainer.innerHTML = zoneData.map((z, idx) => `
+                <button class="tab-btn ${idx === 0 ? 'active' : ''}" onclick="switchZoneTab('${z.id}')" id="tab-${z.id}">
+                    <span>${z.no}. ${z.name}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderCardViews() {
+            const container = document.getElementById('cardViewContainer');
+            container.innerHTML = zoneData.map((z, idx) => `
+                <div class="zone-view ${idx === 0 ? 'active' : ''}" id="zone-view-${z.id}">
+                    <div class="zone-summary-box">
+                        <div class="zone-summary-header">
+                            <div class="zone-title">${z.no}. ${z.name}</div>
+                            <div class="zone-meta">
+                                <span class="meta-pill"><i class="fa-solid fa-expand"></i> Luas: ${z.luas}</span>
+                                <span class="meta-pill"><i class="fa-solid fa-location-dot"></i> Blok: ${z.blok}</span>
+                            </div>
+                        </div>
+                        <div class="zone-arahan">
+                            <i class="fa-solid fa-compass"></i>
+                            <div><strong>Arahan Pengelolaan Zona:</strong> ${z.arahan}</div>
+                        </div>
+                    </div>
+
+                    <div class="issues-grid">
+                        <div class="issue-card" data-issue-type="bencana">
+                            <div class="issue-card-header bencana">
+                                <span><i class="fa-solid fa-triangle-exclamation"></i> 1. Multibencana & Kerentanan</span>
+                            </div>
+                            <div class="issue-card-body">
+                                <div class="detail-block">
+                                    <div class="detail-label"><i class="fa-solid fa-chart-pie"></i> Kondisi Eksisting (S)</div>
+                                    <div class="detail-content">${z.bencana.eksisting}</div>
+                                </div>
+                                <div class="detail-block">
+                                    <div class="detail-label"><i class="fa-solid fa-bolt"></i> Potensi Dampak KRP</div>
+                                    <div class="detail-content">${z.bencana.dampak}</div>
+                                </div>
+                                <div class="hotspot-tag"><i class="fa-solid fa-fire"></i> Hotspot: ${z.bencana.hotspot}</div>
+                            </div>
+                        </div>
+
+                        <div class="issue-card" data-issue-type="alih_fungsi">
+                            <div class="issue-card-header alih_fungsi">
+                                <span><i class="fa-solid fa-vector-square"></i> 2. Alih Fungsi Lahan</span>
+                            </div>
+                            <div class="issue-card-body">
+                                <div class="detail-block">
+                                    <div class="detail-label"><i class="fa-solid fa-chart-pie"></i> Kondisi Eksisting (S)</div>
+                                    <div class="detail-content">${z.alih_fungsi.eksisting}</div>
+                                </div>
+                                <div class="detail-block">
+                                    <div class="detail-label"><i class="fa-solid fa-bolt"></i> Potensi Dampak KRP</div>
+                                    <div class="detail-content">${z.alih_fungsi.dampak}</div>
+                                </div>
+                                <div class="hotspot-tag"><i class="fa-solid fa-fire"></i> Hotspot: ${z.alih_fungsi.hotspot}</div>
+                            </div>
+                        </div>
+
+                        <div class="issue-card" data-issue-type="sampah">
+                            <div class="issue-card-header sampah">
+                                <span><i class="fa-solid fa-dumpster"></i> 3. Pengelolaan Sampah</span>
+                            </div>
+                            <div class="issue-card-body">
+                                <div class="detail-block">
+                                    <div class="detail-label"><i class="fa-solid fa-chart-pie"></i> Kondisi Eksisting (S)</div>
+                                    <div class="detail-content">${z.sampah.eksisting}</div>
+                                </div>
+                                <div class="detail-block">
+                                    <div class="detail-label"><i class="fa-solid fa-bolt"></i> Potensi Dampak KRP</div>
+                                    <div class="detail-content">${z.sampah.dampak}</div>
+                                </div>
+                                <div class="hotspot-tag"><i class="fa-solid fa-fire"></i> Hotspot: ${z.sampah.hotspot}</div>
+                            </div>
+                        </div>
+
+                        <div class="issue-card" data-issue-type="pencemaran">
+                            <div class="issue-card-header pencemaran">
+                                <span><i class="fa-solid fa-droplet-slash"></i> 4. Pencemaran Air & Lahan</span>
+                            </div>
+                            <div class="issue-card-body">
+                                <div class="detail-block">
+                                    <div class="detail-label"><i class="fa-solid fa-chart-pie"></i> Kondisi Eksisting (S)</div>
+                                    <div class="detail-content">${z.pencemaran.eksisting}</div>
+                                </div>
+                                <div class="detail-block">
+                                    <div class="detail-label"><i class="fa-solid fa-bolt"></i> Potensi Dampak KRP</div>
+                                    <div class="detail-content">${z.pencemaran.dampak}</div>
+                                </div>
+                                <div class="hotspot-tag"><i class="fa-solid fa-fire"></i> Hotspot: ${z.pencemaran.hotspot}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderTableRows() {
+            const tableBody = document.getElementById('tableBody');
+            tableBody.innerHTML = zoneData.map(z => `
+                <tr>
+                    <td><strong>${z.no}</strong></td>
+                    <td>
+                        <div class="badge-zone">${z.name}</div>
+                        <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Luas: ${z.luas}</div>
+                        <div style="font-size: 11px; color: var(--text-muted);">Blok: ${z.blok}</div>
+                    </td>
+                    <td>
+                        <div style="margin-bottom: 6px;"><strong>Eksisting:</strong> ${z.bencana.eksisting}</div>
+                        <div style="margin-bottom: 6px;"><strong>Dampak:</strong> ${z.bencana.dampak}</div>
+                        <div style="font-size: 11px; color: var(--accent-rose);"><strong>Hotspot:</strong> ${z.bencana.hotspot}</div>
+                    </td>
+                    <td>
+                        <div style="margin-bottom: 6px;"><strong>Eksisting:</strong> ${z.alih_fungsi.eksisting}</div>
+                        <div style="margin-bottom: 6px;"><strong>Dampak:</strong> ${z.alih_fungsi.dampak}</div>
+                        <div style="font-size: 11px; color: var(--accent-amber);"><strong>Hotspot:</strong> ${z.alih_fungsi.hotspot}</div>
+                    </td>
+                    <td>
+                        <div style="margin-bottom: 6px;"><strong>Eksisting:</strong> ${z.sampah.eksisting}</div>
+                        <div style="margin-bottom: 6px;"><strong>Dampak:</strong> ${z.sampah.dampak}</div>
+                        <div style="font-size: 11px; color: var(--accent-teal);"><strong>Hotspot:</strong> ${z.sampah.hotspot}</div>
+                    </td>
+                    <td>
+                        <div style="margin-bottom: 6px;"><strong>Eksisting:</strong> ${z.pencemaran.eksisting}</div>
+                        <div style="margin-bottom: 6px;"><strong>Dampak:</strong> ${z.pencemaran.dampak}</div>
+                        <div style="font-size: 11px; color: var(--accent-purple);"><strong>Hotspot:</strong> ${z.pencemaran.hotspot}</div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function switchZoneTab(zoneId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.zone-view').forEach(view => view.classList.remove('active'));
+
+            document.getElementById(`tab-${zoneId}`).classList.add('active');
+            document.getElementById(`zone-view-${zoneId}`).classList.add('active');
+        }
+
+        function setIssueFilter(issue) {
+            activeIssue = issue;
+            document.querySelectorAll('.issue-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.issue-btn[data-issue="${issue}"]`).classList.add('active');
+
+            document.querySelectorAll('.issue-card').forEach(card => {
+                if (issue === 'all' || card.getAttribute('data-issue-type') === issue) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function toggleViewMode() {
+            isTableView = !isTableView;
+            const cardContainer = document.getElementById('cardViewContainer');
+            const tableContainer = document.getElementById('tableViewContainer');
+            const tabsWrapper = document.querySelector('.zone-tabs-wrapper');
+            const toggleBtn = document.getElementById('viewToggleBtn');
+
+            if (isTableView) {
+                cardContainer.style.display = 'none';
+                tabsWrapper.style.display = 'none';
+                tableContainer.style.display = 'block';
+                toggleBtn.innerHTML = '<i class="fa-solid fa-border-all"></i> Mode Kartu Visual';
+            } else {
+                cardContainer.style.display = 'block';
+                tabsWrapper.style.display = 'block';
+                tableContainer.style.display = 'none';
+                toggleBtn.innerHTML = '<i class="fa-solid fa-table"></i> Mode Tabel Matriks';
+            }
+        }
+
+        function filterCards() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+
+            if (isTableView) {
+                const rows = document.querySelectorAll('#tableBody tr');
+                rows.forEach(row => {
+                    const text = row.innerText.toLowerCase();
+                    row.style.display = text.includes(query) ? '' : 'none';
+                });
+            } else {
+                zoneData.forEach(z => {
+                    const viewEl = document.getElementById(`zone-view-${z.id}`);
+                    const text = viewEl.innerText.toLowerCase();
+                    const tabBtn = document.getElementById(`tab-${z.id}`);
+                    if (text.includes(query)) {
+                        tabBtn.style.opacity = '1';
+                    } else {
+                        tabBtn.style.opacity = '0.4';
+                    }
+                });
+            }
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+        }
+
+        window.onload = initDashboard;
+    </script>
+</body>
+</html>
